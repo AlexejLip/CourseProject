@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\HomeBuilder.Domain\HomeBuilder.Domain.csproj" />
+    <ProjectReference Include="..\HomeBuilder.Application\HomeBuilder.Application.csproj" />
+    <ProjectReference Include="..\HomeBuilder.Rendering\HomeBuilder.Rendering.csproj" />
+    <ProjectReference Include="..\HomeBuilder.Infrastructure\HomeBuilder.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

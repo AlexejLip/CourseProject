@@ -1,0 +1,42 @@
+# Окружение разработки HomeBuilder: .NET SDK 10 без установки на хост.
+# Запуск:   docker compose up -d
+# Сборка:   docker compose exec dev dotnet build HomeBuilder.slnx
+# Тесты:    docker compose exec dev dotnet test HomeBuilder.slnx
+# Запуск:   docker compose exec dev dotnet run --project src/HomeBuilder.Presentation
+# Shell:    docker compose exec dev bash
+name: homebuilder
+
+services:
+  # Готовит общий кэш NuGet, чтобы dev-контейнер работал от хостового UID.
+  nuget-cache:
+    image: busybox:1.36
+    user: root
+    volumes:
+      - nuget-packages:/nuget
+    command: chown -R ${UID:-1000}:${GID:-1000} /nuget
+    restart: "no"
+
+  dev:
+    image: mcr.microsoft.com/dotnet/sdk:10.0
+    working_dir: /workspace
+    depends_on:
+      nuget-cache:
+        condition: service_completed_successfully
+    # Работаем от хостового пользователя, чтобы bin/obj не становились root-овыми.
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - .:/workspace
+      - nuget-packages:/nuget
+    environment:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+      DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "1"
+      NUGET_PACKAGES: /nuget
+      DOTNET_CLI_HOME: /tmp
+      HOME: /tmp
+      # Проект целится в net8.0, а в образе только рантайм 10.
+      DOTNET_ROLL_FORWARD: LatestMajor
+    command: sleep infinity
+
+volumes:
+  nuget-packages:

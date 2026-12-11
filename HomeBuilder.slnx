@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/HomeBuilder.Domain/HomeBuilder.Domain.csproj" />
+    <Project Path="src/HomeBuilder.Application/HomeBuilder.Application.csproj" />
+    <Project Path="src/HomeBuilder.Rendering/HomeBuilder.Rendering.csproj" />
+    <Project Path="src/HomeBuilder.Infrastructure/HomeBuilder.Infrastructure.csproj" />
+    <Project Path="src/HomeBuilder.Presentation/HomeBuilder.Presentation.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/HomeBuilder.Domain.UnitTests/HomeBuilder.Domain.UnitTests.csproj" />
+    <Project Path="tests/HomeBuilder.Application.UnitTests/HomeBuilder.Application.UnitTests.csproj" />
+    <Project Path="tests/HomeBuilder.Rendering.IntegrationTests/HomeBuilder.Rendering.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

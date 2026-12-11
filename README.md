@@ -4,10 +4,17 @@
 
 ## Запуск
 
-Нужен .NET 8. Откройте `CourseProject.sln` в Visual Studio 2022 / Rider либо выполните из этой папки:
+Нужен .NET 8. Откройте `HomeBuilder.slnx` в Rider / Visual Studio либо выполните из этой папки:
 
-```powershell
-dotnet run --project src/FloorPlan.Presentation
+```bash
+dotnet run --project src/HomeBuilder.Presentation
+```
+
+Если .NET нужной версии нет на хосте, всё можно запустить в Docker:
+
+```bash
+docker compose up -d
+docker compose exec dev dotnet run --project src/HomeBuilder.Presentation
 ```
 
 Подробное руководство: [ИНСТРУКЦИЯ.md](ИНСТРУКЦИЯ.md). В приложении оно доступно по **F1** или кнопке «Инструкция».
@@ -35,9 +42,13 @@ dotnet run --project src/FloorPlan.Presentation
 
 ## Сборка и проверки
 
-```powershell
-dotnet build CourseProject.sln -p:UsedAvaloniaProducts=
-dotnet run --project tests/FloorPlan.Checks -p:UsedAvaloniaProducts=
+```bash
+dotnet build HomeBuilder.slnx
+dotnet test HomeBuilder.slnx
 ```
 
-`FloorPlan.Domain` содержит геометрию; `FloorPlan.Application` — документ, файлы, генерацию расстановок и 3D; `FloorPlan.Presentation` — интерфейс Avalonia. Автопланировка помогает с компоновкой и проходами, но результат нужно оценить самостоятельно. Обзор этажей пока не включает проектирование лестниц, перекрытий с проёмами и инженерных сетей.
+В Docker те же команды: `docker compose exec dev dotnet build HomeBuilder.slnx` и `docker compose exec dev dotnet test HomeBuilder.slnx`.
+
+Архитектура: `HomeBuilder.Domain` — сущности, value objects и контракты; `HomeBuilder.Application` — сценарии, команды Undo/Redo, алгоритмы и навигация; `HomeBuilder.Rendering` — 3D-сцена, триангуляция, проекции и программный растеризатор; `HomeBuilder.Infrastructure` — JSON-сериализация, автовосстановление и встроенный каталог; `HomeBuilder.Presentation` — Avalonia UI, MVVM и composition root. Тесты: `tests/HomeBuilder.Domain.UnitTests`, `tests/HomeBuilder.Application.UnitTests`, `tests/HomeBuilder.Rendering.IntegrationTests`.
+
+Автопланировка помогает с компоновкой и проходами, но результат нужно оценить самостоятельно. Обзор этажей пока не включает проектирование лестниц, перекрытий с проёмами и инженерных сетей.

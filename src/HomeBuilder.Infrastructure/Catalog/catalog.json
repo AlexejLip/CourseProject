@@ -1,0 +1,708 @@
+{
+  "Colors": [
+    {
+      "Name": "Шалфей",
+      "Hex": "#82A899"
+    },
+    {
+      "Name": "Песочный",
+      "Hex": "#D3BA97"
+    },
+    {
+      "Name": "Терракота",
+      "Hex": "#BB7862"
+    },
+    {
+      "Name": "Графит",
+      "Hex": "#535F6C"
+    },
+    {
+      "Name": "Глубокий синий",
+      "Hex": "#56779A"
+    },
+    {
+      "Name": "Молочный",
+      "Hex": "#E5DFD2"
+    },
+    {
+      "Name": "Горчица",
+      "Hex": "#C7A34F"
+    },
+    {
+      "Name": "Орех",
+      "Hex": "#87634E"
+    },
+    {
+      "Name": "Лаванда",
+      "Hex": "#AAA0BE"
+    },
+    {
+      "Name": "Оливковый",
+      "Hex": "#8D986A"
+    }
+  ],
+  "Floors": [
+    {
+      "Id": "oak",
+      "Name": "Дуб натуральный",
+      "ColorHex": "#D9BD94",
+      "Pattern": "Planks"
+    },
+    {
+      "Id": "oak-light",
+      "Name": "Дуб выбеленный",
+      "ColorHex": "#E7DDC9",
+      "Pattern": "Planks"
+    },
+    {
+      "Id": "walnut",
+      "Name": "Орех тёмный",
+      "ColorHex": "#9E7B5E",
+      "Pattern": "Planks"
+    },
+    {
+      "Id": "parquet",
+      "Name": "Паркет · ёлочка",
+      "ColorHex": "#C7A87F",
+      "Pattern": "Parquet"
+    },
+    {
+      "Id": "tile",
+      "Name": "Керамогранит",
+      "ColorHex": "#D7D6D0",
+      "Pattern": "Tile"
+    },
+    {
+      "Id": "marble",
+      "Name": "Светлый камень",
+      "ColorHex": "#E4E2DC",
+      "Pattern": "Stone"
+    },
+    {
+      "Id": "concrete",
+      "Name": "Микроцемент",
+      "ColorHex": "#BFC6C1",
+      "Pattern": "Concrete"
+    }
+  ],
+  "Doors": [
+    {
+      "Id": "hinged",
+      "Name": "Распашная",
+      "IsDoor": true,
+      "Width": 900,
+      "Height": 2100,
+      "Sill": 0
+    },
+    {
+      "Id": "double-door",
+      "Name": "Двухстворчатая",
+      "IsDoor": true,
+      "Width": 1500,
+      "Height": 2200,
+      "Sill": 0
+    },
+    {
+      "Id": "sliding",
+      "Name": "Раздвижная",
+      "IsDoor": true,
+      "Width": 1600,
+      "Height": 2200,
+      "Sill": 0
+    },
+    {
+      "Id": "arch",
+      "Name": "Открытый портал",
+      "IsDoor": true,
+      "Width": 1200,
+      "Height": 2400,
+      "Sill": 0
+    }
+  ],
+  "Windows": [
+    {
+      "Id": "single",
+      "Name": "Одностворчатое",
+      "IsDoor": false,
+      "Width": 800,
+      "Height": 1400,
+      "Sill": 900
+    },
+    {
+      "Id": "double-window",
+      "Name": "Двухстворчатое",
+      "IsDoor": false,
+      "Width": 1400,
+      "Height": 1400,
+      "Sill": 900
+    },
+    {
+      "Id": "triple",
+      "Name": "Трёхстворчатое",
+      "IsDoor": false,
+      "Width": 2100,
+      "Height": 1500,
+      "Sill": 800
+    },
+    {
+      "Id": "panoramic",
+      "Name": "Панорамное",
+      "IsDoor": false,
+      "Width": 2600,
+      "Height": 2300,
+      "Sill": 100
+    }
+  ],
+  "Furniture": [
+    {
+      "Id": "sofa-2",
+      "Family": "Диван",
+      "Name": "Диван · двухместный",
+      "Width": 1700,
+      "Depth": 900,
+      "Height": 850,
+      "Category": "Seating",
+      "ColorHex": "#82A899",
+      "CornerRadius": 0
+    },
+    {
+      "Id": "sofa-3",
+      "Family": "Диван",
+      "Name": "Диван · трёхместный",
+      "Width": 2300,
+      "Depth": 950,
+      "Height": 850,
+      "Category": "Seating",
+      "ColorHex": "#82A899",
+      "CornerRadius": 0
+    },
+    {
+      "Id": "sofa-corner",
+      "Family": "Диван",
+      "Name": "Диван · угловой",
+      "Width": 2700,
+      "Depth": 1700,
+      "Height": 850,
+      "Category": "Seating",
+      "ColorHex": "#56779A",
+      "CornerRadius": 0
+    },
+    {
+      "Id": "sofa-modular",
+      "Family": "Диван",
+      "Name": "Диван · модульный",
+      "Width": 3000,
+      "Depth": 1100,
+      "Height": 780,
+      "Category": "Seating",
+      "ColorHex": "#D3BA97",
+      "CornerRadius": 0
+    },
+    {
+      "Id": "bed-single",
+      "Family": "Кровать",
+      "Name": "Кровать · односпальная",
+      "Width": 1000,
+      "Depth": 2050,
+      "Height": 850,
+      "Category": "Sleeping",
+      "ColorHex": "#E5DFD2",
+      "CornerRadius": 0
+    },
+    {
+      "Id": "bed-double",
+      "Family": "Кровать",
+      "Name": "Кровать · двуспальная",
+      "Width": 1800,
+      "Depth": 2100,
+      "Height": 950,
+      "Category": "Sleeping",
+      "ColorHex": "#AAA0BE",
+      "CornerRadius": 0
+    },
+    {
+      "Id": "bed-king",
+      "Family": "Кровать",
+      "Name": "Кровать · king size",
+      "Width": 2100,
+      "Depth": 2200,
+      "Height": 1050,
+      "Category": "Sleeping",
+      "ColorHex": "#D3BA97",
+      "CornerRadius": 0
+    },
+    {
+      "Id": "wardrobe",
+      "Family": "Шкаф",
+      "Name": "Шкаф · распашной",
+      "Width": 1600,
+      "Depth": 600,
+      "Height": 2200,
+      "Category": "Storage",
+      "ColorHex": "#D3BA97",
+      "CornerRadius": 0
+    },
+    {
+      "Id": "wardrobe-slide",
+      "Family": "Шкаф",
+      "Name": "Шкаф · купе",
+      "Width": 2400,
+      "Depth": 650,
+      "Height": 2400,
+      "Category": "Storage",
+      "ColorHex": "#E5DFD2",
+      "CornerRadius": 0
+    },
+    {
+      "Id": "shelf",
+      "Family": "Шкаф",
+      "Name": "Стеллаж · открытый",
+      "Width": 1200,
+      "Depth": 350,
+      "Height": 1800,
+      "Category": "Storage",
+      "ColorHex": "#87634E",
+      "CornerRadius": 0
+    },
+    {
+      "Id": "desk",
+      "Family": "Стол",
+      "Name": "Стол · письменный",
+      "Width": 1400,
+      "Depth": 700,
+      "Height": 750,
+      "Category": "Work",
+      "ColorHex": "#D3BA97",
+      "CornerRadius": 0
+    },
+    {
+      "Id": "desk-corner",
+      "Family": "Стол",
+      "Name": "Стол · угловой",
+      "Width": 1600,
+      "Depth": 1200,
+      "Height": 750,
+      "Category": "Work",
+      "ColorHex": "#87634E",
+      "CornerRadius": 0
+    },
+    {
+      "Id": "desk-compact",
+      "Family": "Стол",
+      "Name": "Стол · компактный",
+      "Width": 1000,
+      "Depth": 600,
+      "Height": 750,
+      "Category": "Work",
+      "ColorHex": "#E5DFD2",
+      "CornerRadius": 0
+    },
+    {
+      "Id": "armchair",
+      "Family": "Кресло",
+      "Name": "Кресло · мягкое",
+      "Width": 850,
+      "Depth": 850,
+      "Height": 850,
+      "Category": "Seating",
+      "ColorHex": "#BB7862",
+      "CornerRadius": 0
+    },
+    {
+      "Id": "chair-office",
+      "Family": "Кресло",
+      "Name": "Кресло · рабочее",
+      "Width": 650,
+      "Depth": 650,
+      "Height": 1100,
+      "Category": "Seating",
+      "ColorHex": "#535F6C",
+      "CornerRadius": 0
+    },
+    {
+      "Id": "pouf",
+      "Family": "Кресло",
+      "Name": "Пуф · круглый",
+      "Width": 650,
+      "Depth": 650,
+      "Height": 450,
+      "Category": "Seating",
+      "ColorHex": "#C7A34F",
+      "CornerRadius": 0
+    },
+    {
+      "Id": "kitchen-line",
+      "Family": "Кухня",
+      "Name": "Кухня · линейная",
+      "Width": 3000,
+      "Depth": 600,
+      "Height": 900,
+      "Category": "Kitchen",
+      "ColorHex": "#E5DFD2",
+      "CornerRadius": 0
+    },
+    {
+      "Id": "kitchen-corner",
+      "Family": "Кухня",
+      "Name": "Кухня · угловая",
+      "Width": 2600,
+      "Depth": 1800,
+      "Height": 900,
+      "Category": "Kitchen",
+      "ColorHex": "#82A899",
+      "CornerRadius": 0
+    },
+    {
+      "Id": "island",
+      "Family": "Кухонный остров",
+      "Name": "Остров · стандартный",
+      "Width": 1600,
+      "Depth": 900,
+      "Height": 900,
+      "Category": "Kitchen",
+      "ColorHex": "#87634E",
+      "CornerRadius": 0
+    },
+    {
+      "Id": "island-bar",
+      "Family": "Кухонный остров",
+      "Name": "Остров · барная стойка",
+      "Width": 1800,
+      "Depth": 700,
+      "Height": 1100,
+      "Category": "Kitchen",
+      "ColorHex": "#535F6C",
+      "CornerRadius": 0
+    },
+    {
+      "Id": "dining",
+      "Family": "Обеденный стол",
+      "Name": "Стол · на 4 персоны",
+      "Width": 1400,
+      "Depth": 850,
+      "Height": 750,
+      "Category": "Dining",
+      "ColorHex": "#D3BA97",
+      "CornerRadius": 0
+    },
+    {
+      "Id": "dining-large",
+      "Family": "Обеденный стол",
+      "Name": "Стол · на 6 персон",
+      "Width": 1900,
+      "Depth": 950,
+      "Height": 750,
+      "Category": "Dining",
+      "ColorHex": "#87634E",
+      "CornerRadius": 0
+    },
+    {
+      "Id": "dining-round",
+      "Family": "Обеденный стол",
+      "Name": "Стол · круглый",
+      "Width": 1100,
+      "Depth": 1100,
+      "Height": 750,
+      "Category": "Dining",
+      "ColorHex": "#E5DFD2",
+      "CornerRadius": 0
+    },
+    {
+      "Id": "nightstand",
+      "Family": "Тумба",
+      "Name": "Тумба · прикроватная",
+      "Width": 500,
+      "Depth": 450,
+      "Height": 500,
+      "Category": "Storage",
+      "ColorHex": "#87634E",
+      "CornerRadius": 0
+    },
+    {
+      "Id": "tv-unit",
+      "Family": "Тумба",
+      "Name": "Тумба · под телевизор",
+      "Width": 1800,
+      "Depth": 400,
+      "Height": 550,
+      "Category": "Storage",
+      "ColorHex": "#D3BA97",
+      "CornerRadius": 0
+    },
+    {
+      "Id": "coffee",
+      "Family": "Журнальный стол",
+      "Name": "Столик · прямоугольный",
+      "Width": 1000,
+      "Depth": 550,
+      "Height": 420,
+      "Category": "Other",
+      "ColorHex": "#87634E",
+      "CornerRadius": 0
+    },
+    {
+      "Id": "coffee-round",
+      "Family": "Журнальный стол",
+      "Name": "Столик · круглый",
+      "Width": 700,
+      "Depth": 700,
+      "Height": 420,
+      "Category": "Other",
+      "ColorHex": "#D3BA97",
+      "CornerRadius": 0
+    },
+    {
+      "Id": "sofa-soft",
+      "Family": "Диван",
+      "Name": "Диван · облако",
+      "Width": 2400,
+      "Depth": 1050,
+      "Height": 800,
+      "Category": "Seating",
+      "ColorHex": "#E5DFD2",
+      "CornerRadius": 180
+    },
+    {
+      "Id": "chaise",
+      "Family": "Кресло",
+      "Name": "Кушетка · шезлонг",
+      "Width": 900,
+      "Depth": 1700,
+      "Height": 800,
+      "Category": "Seating",
+      "ColorHex": "#82A899",
+      "CornerRadius": 100
+    },
+    {
+      "Id": "bench",
+      "Family": "Кресло",
+      "Name": "Банкетка · мягкая",
+      "Width": 1300,
+      "Depth": 450,
+      "Height": 450,
+      "Category": "Seating",
+      "ColorHex": "#BB7862",
+      "CornerRadius": 100
+    },
+    {
+      "Id": "bed-queen",
+      "Family": "Кровать",
+      "Name": "Кровать · queen",
+      "Width": 1600,
+      "Depth": 2100,
+      "Height": 950,
+      "Category": "Sleeping",
+      "ColorHex": "#D3BA97",
+      "CornerRadius": 60
+    },
+    {
+      "Id": "bed-child",
+      "Family": "Кровать",
+      "Name": "Кровать · детская",
+      "Width": 900,
+      "Depth": 1800,
+      "Height": 750,
+      "Category": "Sleeping",
+      "ColorHex": "#AAA0BE",
+      "CornerRadius": 70
+    },
+    {
+      "Id": "dresser",
+      "Family": "Тумба",
+      "Name": "Комод · 4 ящика",
+      "Width": 1400,
+      "Depth": 500,
+      "Height": 850,
+      "Category": "Storage",
+      "ColorHex": "#D3BA97",
+      "CornerRadius": 40
+    },
+    {
+      "Id": "console",
+      "Family": "Тумба",
+      "Name": "Консоль · прихожая",
+      "Width": 1100,
+      "Depth": 350,
+      "Height": 800,
+      "Category": "Storage",
+      "ColorHex": "#87634E",
+      "CornerRadius": 40
+    },
+    {
+      "Id": "shelf-narrow",
+      "Family": "Шкаф",
+      "Name": "Стеллаж · узкий",
+      "Width": 600,
+      "Depth": 350,
+      "Height": 2000,
+      "Category": "Storage",
+      "ColorHex": "#E5DFD2",
+      "CornerRadius": 0
+    },
+    {
+      "Id": "dining-oval",
+      "Family": "Обеденный стол",
+      "Name": "Стол · овальный",
+      "Width": 1800,
+      "Depth": 950,
+      "Height": 750,
+      "Category": "Dining",
+      "ColorHex": "#D3BA97",
+      "CornerRadius": 475
+    },
+    {
+      "Id": "coffee-soft",
+      "Family": "Журнальный стол",
+      "Name": "Столик · скруглённый",
+      "Width": 1100,
+      "Depth": 600,
+      "Height": 400,
+      "Category": "Other",
+      "ColorHex": "#87634E",
+      "CornerRadius": 220
+    },
+    {
+      "Id": "dining-chair",
+      "Family": "Стул",
+      "Name": "Стул · обеденный",
+      "Width": 480,
+      "Depth": 520,
+      "Height": 850,
+      "Category": "Seating",
+      "ColorHex": "#D3BA97",
+      "CornerRadius": 40
+    },
+    {
+      "Id": "bar-stool",
+      "Family": "Стул",
+      "Name": "Стул · барный",
+      "Width": 450,
+      "Depth": 450,
+      "Height": 1050,
+      "Category": "Seating",
+      "ColorHex": "#535F6C",
+      "CornerRadius": 150
+    },
+    {
+      "Id": "bathtub",
+      "Family": "Санузел",
+      "Name": "Ванна · отдельностоящая",
+      "Width": 1700,
+      "Depth": 750,
+      "Height": 600,
+      "Category": "Bathroom",
+      "ColorHex": "#E5DFD2",
+      "CornerRadius": 330
+    },
+    {
+      "Id": "shower",
+      "Family": "Санузел",
+      "Name": "Душ · угловой",
+      "Width": 900,
+      "Depth": 900,
+      "Height": 2100,
+      "Category": "Bathroom",
+      "ColorHex": "#A6C8CE",
+      "CornerRadius": 40
+    },
+    {
+      "Id": "toilet",
+      "Family": "Санузел",
+      "Name": "Унитаз · подвесной",
+      "Width": 400,
+      "Depth": 700,
+      "Height": 800,
+      "Category": "Bathroom",
+      "ColorHex": "#E5DFD2",
+      "CornerRadius": 190
+    },
+    {
+      "Id": "vanity",
+      "Family": "Санузел",
+      "Name": "Раковина · с тумбой",
+      "Width": 800,
+      "Depth": 500,
+      "Height": 850,
+      "Category": "Bathroom",
+      "ColorHex": "#82A899",
+      "CornerRadius": 60
+    },
+    {
+      "Id": "fridge",
+      "Family": "Техника",
+      "Name": "Холодильник · двухкамерный",
+      "Width": 650,
+      "Depth": 700,
+      "Height": 1950,
+      "Category": "Appliances",
+      "ColorHex": "#B5C2C6",
+      "CornerRadius": 35
+    },
+    {
+      "Id": "washer",
+      "Family": "Техника",
+      "Name": "Стиральная машина",
+      "Width": 600,
+      "Depth": 600,
+      "Height": 850,
+      "Category": "Appliances",
+      "ColorHex": "#E5DFD2",
+      "CornerRadius": 35
+    },
+    {
+      "Id": "oven",
+      "Family": "Техника",
+      "Name": "Духовой шкаф",
+      "Width": 600,
+      "Depth": 600,
+      "Height": 850,
+      "Category": "Appliances",
+      "ColorHex": "#535F6C",
+      "CornerRadius": 25
+    },
+    {
+      "Id": "plant",
+      "Family": "Декор",
+      "Name": "Растение · напольное",
+      "Width": 600,
+      "Depth": 600,
+      "Height": 1400,
+      "Category": "Decor",
+      "ColorHex": "#71966A",
+      "CornerRadius": 280
+    },
+    {
+      "Id": "lamp",
+      "Family": "Декор",
+      "Name": "Торшер · напольный",
+      "Width": 450,
+      "Depth": 450,
+      "Height": 1650,
+      "Category": "Decor",
+      "ColorHex": "#D3BA97",
+      "CornerRadius": 220
+    },
+    {
+      "Id": "rug",
+      "Family": "Декор",
+      "Name": "Ковёр · прямоугольный",
+      "Width": 2400,
+      "Depth": 1600,
+      "Height": 15,
+      "Category": "Decor",
+      "ColorHex": "#AAA0BE",
+      "CornerRadius": 80
+    },
+    {
+      "Id": "rug-round",
+      "Family": "Декор",
+      "Name": "Ковёр · круглый",
+      "Width": 1800,
+      "Depth": 1800,
+      "Height": 15,
+      "Category": "Decor",
+      "ColorHex": "#D3BA97",
+      "CornerRadius": 900
+    }
+  ]
+}
