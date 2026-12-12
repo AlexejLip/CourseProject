@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>HomeBuilder</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #101517; overflow: hidden; }
+    #screen { border: 0; width: 100vw; height: 100vh; display: block; }
+    #fullscreen {
+      position: fixed; z-index: 10; top: 10px; right: 10px;
+      padding: 7px 13px; border: 0; border-radius: 6px; cursor: pointer;
+      background: #0E9A7A; color: #fff; font: 13px sans-serif;
+    }
+    /* Курсор рисует сам noVNC (локальный, нормального размера). */
+  </style>
+</head>
+<body>
+  <iframe id="screen" src="vnc.html?autoconnect=1&amp;resize=scale&amp;v=111" allowfullscreen></iframe>
+  <button id="fullscreen" title="Развернуть браузер на весь экран">⛶ Fullscreen</button>
+  <script>
+    var frame = document.getElementById('screen');
+    document.getElementById('fullscreen').addEventListener('click', function () {
+      var el = document.documentElement;
+      if (el.requestFullscreen) el.requestFullscreen();
+      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      this.style.display = 'none';
+    });
+  </script>
+</body>
+</html>

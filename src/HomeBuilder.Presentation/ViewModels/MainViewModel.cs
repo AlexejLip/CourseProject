@@ -145,7 +145,8 @@ public partial class MainViewModel : ObservableObject
     public event Action? DocumentChanged;
     public event Action? FitRequested;
     public event Action? ThreeDRequested;
-    public string WindowTitle => $"{(IsDirty ? "● " : "")}{DocumentName} — HomeBuilder · Планировщик";
+    public string WindowTitle =>
+        $"{(IsDirty ? "● " : "")}{DocumentName} — HomeBuilder · Планировщик";
     public string Statistics =>
         $"{Document.Rooms.Count} комнат  ·  {Document.Rooms.Sum(r => r.AreaSquareMeters):F1} м²  ·  {Document.Walls.Count} стен  ·  {Document.Furniture.Count} предметов";
     public string CollisionSummary

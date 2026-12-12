@@ -1,5 +1,5 @@
-<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="using:HomeBuilder.Presentation.Controls" xmlns:vm="using:HomeBuilder.Presentation.ViewModels" xmlns:d="using:HomeBuilder.Domain" x:Class="HomeBuilder.Presentation.Views.MainWindow" x:DataType="vm:MainViewModel" Title="{Binding WindowTitle}" Width="1540" Height="960" WindowState="Maximized" MinWidth="1100" MinHeight="700" Background="#F4F7F5">
-  <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" ColumnDefinitions="300,*,Auto">
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="using:HomeBuilder.Presentation.Controls" xmlns:vm="using:HomeBuilder.Presentation.ViewModels" xmlns:d="using:HomeBuilder.Domain" x:Class="HomeBuilder.Presentation.Views.MainWindow" x:DataType="vm:MainViewModel" Title="{Binding WindowTitle}" WindowState="FullScreen" SizeToContent="Manual" MinWidth="1100" MinHeight="700" Background="#F4F7F5">
+  <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" ColumnDefinitions="300,*,Auto" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
     <Border Grid.Row="0" Grid.ColumnSpan="3" Background="#203936" Padding="22,14">
       <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto,Auto" ColumnSpacing="10">
         <StackPanel Orientation="Horizontal" Spacing="12">
@@ -47,7 +47,7 @@
         <TextBlock Grid.Column="5" Text="{Binding LevelSummary}" FontSize="11" Foreground="#70897D" VerticalAlignment="Center" Margin="10,0"/>
         <Button Grid.Column="6" Content="? Инструкция · F1" Click="HelpClick" Classes="light"/>
       </Grid>
-    </Border><Border Grid.Row="3" Grid.Column="0" Background="White" BorderBrush="#DCE8E2" BorderThickness="0,0,1,0">
+    </Border><Border Grid.Row="3" Grid.Column="0" Background="White" BorderBrush="#DCE8E2" BorderThickness="0,0,1,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
   <TabControl SelectedIndex="{Binding SidebarTab}" Padding="0" FontSize="12">
     <TabControl.Styles><Style Selector="TabItem"><Setter Property="FontSize" Value="12"/><Setter Property="Padding" Value="8,10"/></Style></TabControl.Styles>
     <TabItem Header="Каталог">
@@ -107,8 +107,8 @@
     </TabItem>
   </TabControl>
 </Border>
-    <Border Grid.Row="3" Grid.Column="1" Background="#F5F7F6">
-      <controls:HomeBuilderCanvas x:Name="Canvas" />
+    <Border Grid.Row="3" Grid.Column="1" Background="#F5F7F6" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+      <controls:HomeBuilderCanvas x:Name="Canvas" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
     </Border>
     <Border Grid.Row="3" Grid.Column="2" Width="300" IsVisible="{Binding InspectorVisible}" Background="White" BorderBrush="#DCE8E2" BorderThickness="1,0,0,0">
       <ScrollViewer>

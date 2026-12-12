@@ -22,6 +22,7 @@ public sealed class HomeBuilderCanvas : Control
         dragOffset;
     private bool panning;
     private Point lastPointer;
+    private Size lastArrange;
     private Vector2 pan;
     private Vector2 center = new(3000, 2100);
     private float zoom = .13f;
@@ -34,6 +35,7 @@ public sealed class HomeBuilderCanvas : Control
 
     public HomeBuilderCanvas()
     {
+        Cursor = Cursor.Default;
         Focusable = true;
         ClipToBounds = true;
         DataContextChanged += (_, _) => Bind();
@@ -137,6 +139,17 @@ public sealed class HomeBuilderCanvas : Control
         InvalidateVisual();
     }
 
+    protected override Size ArrangeOverride(Size finalSize)
+    {
+        var size = base.ArrangeOverride(finalSize);
+        if (lastArrange != size)
+        {
+            lastArrange = size;
+            InvalidateVisual();
+        }
+        return size;
+    }
+
     public override void Render(DrawingContext dc)
     {
         base.Render(dc);
@@ -152,12 +165,12 @@ public sealed class HomeBuilderCanvas : Control
             {
                 var (min, max) = room.Bounds;
                 var at = Screen((min + max) / 2);
-                Label(
+                LabelBacked(
                     dc,
                     $"{room.Name} · {room.AreaSquareMeters:F1} м²",
                     new Point(at.X - 65, at.Y),
                     12,
-                    "#6C8980"
+                    "#475569"
                 );
             }
         }
@@ -185,7 +198,12 @@ public sealed class HomeBuilderCanvas : Control
             if (vm.ShowDimensions && w.Length * zoom > 55)
             {
                 var mid = Screen((w.Start + w.End) / 2);
-                Label(dc, $"{w.Length / 1000:F2} м", mid + new Avalonia.Vector(8, -23), 11);
+                var delta = w.End - w.Start;
+                var offset =
+                    Math.Abs(delta.X) < Math.Abs(delta.Y)
+                        ? new Avalonia.Vector(18, -23)
+                        : new Avalonia.Vector(8, -23);
+                Label(dc, $"{w.Length / 1000:F2} м", mid + offset, 11);
             }
         }
         foreach (var o in vm.Document.Openings)
@@ -422,6 +440,32 @@ public sealed class HomeBuilderCanvas : Control
             ),
             at
         );
+
+    private static void LabelBacked(
+        DrawingContext dc,
+        string text,
+        Point at,
+        double size,
+        string color
+    )
+    {
+        var formatted = new FormattedText(
+            text,
+            CultureInfo.CurrentCulture,
+            FlowDirection.LeftToRight,
+            new Typeface("Inter"),
+            size,
+            Brush(color)
+        );
+        dc.DrawRectangle(
+            Brush("#CCFFFFFF"),
+            null,
+            new Rect(at.X - 6, at.Y - 3, formatted.Width + 12, formatted.Height + 6),
+            6,
+            6
+        );
+        dc.DrawText(formatted, at);
+    }
 
     private static StreamGeometry Polygon(IReadOnlyList<Point> points)
     {

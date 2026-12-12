@@ -1,4 +1,4 @@
-# SDK-образ плюс нативные библиотеки для запуска Avalonia/Skia и X11.
+# SDK + нативные библиотеки Skia + виртуальный дисплей (Xvfb + VNC + noVNC).
 FROM mcr.microsoft.com/dotnet/sdk:10.0
 
 RUN apt-get update \
@@ -18,4 +18,19 @@ RUN apt-get update \
         libegl1 \
         libglib2.0-0 \
         fonts-dejavu-core \
+        xvfb \
+        x11-utils \
+        x11-xserver-utils \
+        openbox \
+        x11vnc \
+        novnc \
+        websockify \
+        xcursor-themes \
     && rm -rf /var/lib/apt/lists/*
+
+COPY scripts/entrypoint.sh /usr/local/bin/entrypoint.sh
+COPY scripts/novnc-index.html /usr/share/novnc/index.html
+RUN chmod +x /usr/local/bin/entrypoint.sh
+
+WORKDIR /workspace
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
