@@ -1,8 +1,8 @@
 # Окружение разработки HomeBuilder: .NET SDK 10 без установки на хост.
-# Запуск:   docker compose up -d
+# Запуск:   docker compose up -d --build
 # Сборка:   docker compose exec dev dotnet build HomeBuilder.slnx
 # Тесты:    docker compose exec dev dotnet test HomeBuilder.slnx
-# Запуск:   docker compose exec dev dotnet run --project src/HomeBuilder.Presentation
+# GUI:      docker compose exec dev dotnet run --project src/HomeBuilder.Presentation
 # Shell:    docker compose exec dev bash
 name: homebuilder
 
@@ -17,7 +17,10 @@ services:
     restart: "no"
 
   dev:
-    image: mcr.microsoft.com/dotnet/sdk:10.0
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: homebuilder-dev
     working_dir: /workspace
     depends_on:
       nuget-cache:
@@ -27,6 +30,8 @@ services:
     volumes:
       - .:/workspace
       - nuget-packages:/nuget
+      # X11-сокет хоста для запуска GUI (XWayland).
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
     environment:
       DOTNET_CLI_TELEMETRY_OPTOUT: "1"
       DOTNET_NOLOGO: "1"
@@ -36,6 +41,7 @@ services:
       HOME: /tmp
       # Проект целится в net8.0, а в образе только рантайм 10.
       DOTNET_ROLL_FORWARD: LatestMajor
+      DISPLAY: ${DISPLAY:-:1}
     command: sleep infinity
 
 volumes:

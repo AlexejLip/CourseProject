@@ -13,7 +13,7 @@ public sealed class FilePlanRecoveryStore : IPlanRecoveryStore
     {
         directory ??= Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "Forma",
+            "HomeBuilder",
             "Recovery"
         );
         FilePath = Path.Combine(directory, "last-session.forma.json");

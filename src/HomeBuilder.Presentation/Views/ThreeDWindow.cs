@@ -16,7 +16,7 @@ public sealed class ThreeDWindow : Window
 {
     public ThreeDWindow(PlanDocument document, int initialRoomIndex = 0)
     {
-        Title = "Forma · 3D студия";
+        Title = "HomeBuilder · 3D студия";
         Width = 1200;
         Height = 800;
         MinWidth = 820;

@@ -145,7 +145,7 @@ public partial class MainViewModel : ObservableObject
     public event Action? DocumentChanged;
     public event Action? FitRequested;
     public event Action? ThreeDRequested;
-    public string WindowTitle => $"{(IsDirty ? "● " : "")}{DocumentName} — Forma · Планировщик";
+    public string WindowTitle => $"{(IsDirty ? "● " : "")}{DocumentName} — HomeBuilder · Планировщик";
     public string Statistics =>
         $"{Document.Rooms.Count} комнат  ·  {Document.Rooms.Sum(r => r.AreaSquareMeters):F1} м²  ·  {Document.Walls.Count} стен  ·  {Document.Furniture.Count} предметов";
     public string CollisionSummary
@@ -340,7 +340,7 @@ public partial class MainViewModel : ObservableObject
         d.RefreshRooms();
         d.Floors[Room.Key(d.Rooms.First())] = Catalog.Floors[0].Finish;
         Reset(d, "Демонстрационный план", null);
-        Status = "Добро пожаловать в Forma. План можно редактировать и сохранить в файл.";
+        Status = "Добро пожаловать в HomeBuilder. План можно редактировать и сохранить в файл.";
     }
 
     public void LoadJson(string json, string path)

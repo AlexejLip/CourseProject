@@ -189,7 +189,7 @@ public partial class MainWindow : Window
     }
 
     private static FilePickerFileType JsonType =>
-        new("Forma plan") { Patterns = ["*.forma.json", "*.json"] };
+        new("HomeBuilder plan") { Patterns = ["*.forma.json", "*.json"] };
 
     private async void NewClick(object? sender, RoutedEventArgs e)
     {
