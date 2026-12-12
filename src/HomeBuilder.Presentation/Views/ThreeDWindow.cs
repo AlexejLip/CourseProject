@@ -112,7 +112,7 @@ public sealed class ThreeDWindow : Window
                     new FilePickerSaveOptions
                     {
                         Title = "Сохранить вид комнаты",
-                        SuggestedFileName = view.IsWalking ? "forma-walk.png" : "forma-3d.png",
+                        SuggestedFileName = view.IsWalking ? "homebuilder-walk.png" : "homebuilder-3d.png",
                         DefaultExtension = "png",
                         FileTypeChoices = [new("PNG") { Patterns = ["*.png"] }],
                     }

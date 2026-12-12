@@ -16,7 +16,7 @@ public sealed class FilePlanRecoveryStore : IPlanRecoveryStore
             "HomeBuilder",
             "Recovery"
         );
-        FilePath = Path.Combine(directory, "last-session.forma.json");
+        FilePath = Path.Combine(directory, "last-session.homebuilder.json");
     }
 
     public void Write(string state)

@@ -161,7 +161,7 @@ public class LegacyWorkflowTests
             }
             Check(rejected, "invalid plan rejected");
         }
-        var temp = Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".forma.json");
+        var temp = Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".homebuilder.json");
         try
         {
             planFiles.SaveAtomic(temp, json);
@@ -601,7 +601,7 @@ public class LegacyWorkflowTests
                 && building.ActiveLevelIndex == 1,
             "multiple levels and active view round trip"
         );
-        vm.MarkSaved("building.forma.json");
+        vm.MarkSaved("building.homebuilder.json");
         vm.SelectedLevelIndex = 0;
         Check(!vm.IsDirty, "switching floors does not mark saved content dirty");
         vm.AddLevelCommand.Execute(null);
@@ -698,7 +698,7 @@ public class LegacyWorkflowTests
             lTriangles.SequenceEqual(translatedTriangles),
             "triangulation is stable for distant imported coordinates"
         );
-        var recoveryDirectory = Path.Combine(Path.GetTempPath(), "forma-check-" + Guid.NewGuid());
+        var recoveryDirectory = Path.Combine(Path.GetTempPath(), "homebuilder-check-" + Guid.NewGuid());
         var recoveryStore = new FilePlanRecoveryStore(recoveryDirectory);
         try
         {

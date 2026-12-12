@@ -189,7 +189,7 @@ public partial class MainWindow : Window
     }
 
     private static FilePickerFileType JsonType =>
-        new("HomeBuilder plan") { Patterns = ["*.forma.json", "*.json"] };
+        new("HomeBuilder plan") { Patterns = ["*.homebuilder.json", "*.json"] };
 
     private async void NewClick(object? sender, RoutedEventArgs e)
     {
@@ -334,8 +334,8 @@ public partial class MainWindow : Window
                         new FilePickerSaveOptions
                         {
                             Title = "Сохранить план",
-                            SuggestedFileName = "forma-plan.forma.json",
-                            DefaultExtension = "forma.json",
+                            SuggestedFileName = "homebuilder-plan.homebuilder.json",
+                            DefaultExtension = "homebuilder.json",
                             FileTypeChoices = [JsonType],
                         }
                     );
@@ -361,7 +361,7 @@ public partial class MainWindow : Window
                 new FilePickerSaveOptions
                 {
                     Title = "Экспортировать SVG",
-                    SuggestedFileName = "forma-plan.svg",
+                    SuggestedFileName = "homebuilder-plan.svg",
                     DefaultExtension = "svg",
                     FileTypeChoices = [new("SVG") { Patterns = ["*.svg"] }],
                 }
