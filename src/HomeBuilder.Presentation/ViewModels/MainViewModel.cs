@@ -50,7 +50,7 @@ public partial class MainViewModel : ObservableObject
     private bool isDoorSelected;
 
     [ObservableProperty]
-    private decimal editOpeningWidth = 900;
+    private decimal? editOpeningWidth = 900;
 
     [ObservableProperty]
     private OpeningModel? editOpeningModel;
@@ -93,10 +93,10 @@ public partial class MainViewModel : ObservableObject
     private bool isWallSelected;
 
     [ObservableProperty]
-    private decimal editWallLength = 1000;
+    private decimal? editWallLength = 1000;
 
     [ObservableProperty]
-    private decimal editWallThickness = 120;
+    private decimal? editWallThickness = 120;
 
     [ObservableProperty]
     private int selectedRoomIndex;
@@ -105,25 +105,25 @@ public partial class MainViewModel : ObservableObject
     private string editName = "";
 
     [ObservableProperty]
-    private decimal editWidth = 1000;
+    private decimal? editWidth = 1000;
 
     [ObservableProperty]
-    private decimal editDepth = 1000;
+    private decimal? editDepth = 1000;
 
     [ObservableProperty]
-    private decimal editRotation;
+    private decimal? editRotation;
 
     [ObservableProperty]
-    private decimal wallThickness = 120;
+    private decimal? wallThickness = 120;
 
     [ObservableProperty]
     private int sidebarTab;
 
     [ObservableProperty]
-    private decimal editCornerRadius;
+    private decimal? editCornerRadius;
 
     [ObservableProperty]
-    private decimal cornerRadius = 400;
+    private decimal? cornerRadius = 400;
 
     [ObservableProperty]
     private bool roundAtEnd = true;
@@ -138,7 +138,7 @@ public partial class MainViewModel : ObservableObject
     private string levelNameDraft = "Этаж 1";
 
     [ObservableProperty]
-    private decimal levelHeightDraft = 3000;
+    private decimal? levelHeightDraft = 3000;
     private bool syncingLevel;
     public Guid? SelectionId { get; private set; }
     public string? FilePath { get; private set; }
@@ -454,15 +454,16 @@ public partial class MainViewModel : ObservableObject
             Status = "Название этажа должно содержать от 1 до 80 символов.";
             return;
         }
-        if (LevelHeightDraft < 2200 || LevelHeightDraft > 10000)
+        if (LevelHeightDraft is null || LevelHeightDraft < 2200 || LevelHeightDraft > 10000)
         {
             Status = "Высота этажа должна быть от 2200 до 10000 мм.";
             return;
         }
+        var levelHeight = LevelHeightDraft.Value;
         Change(() =>
         {
             Document.ActiveLevel.Name = name;
-            Document.ActiveLevel.StoreyHeight = (float)LevelHeightDraft;
+            Document.ActiveLevel.StoreyHeight = (float)levelHeight;
         });
         Status = "Параметры этажа изменены.";
     }
@@ -481,7 +482,12 @@ public partial class MainViewModel : ObservableObject
             Status = "Такая стена уже существует.";
             return;
         }
-        Change(() => Document.Walls.Add(new(Guid.NewGuid(), a, b, (float)WallThickness)));
+        if (WallThickness is null)
+        {
+            Status = "Укажите толщину новой стены от 50 до 1000 мм.";
+            return;
+        }
+        Change(() => Document.Walls.Add(new(Guid.NewGuid(), a, b, (float)WallThickness.Value)));
     }
 
     public void AddOpening(WallSegment wall, Vector2 point, bool door)
@@ -789,27 +795,38 @@ public partial class MainViewModel : ObservableObject
         if (
             string.IsNullOrWhiteSpace(EditName)
             || EditName.Length > 200
+            || EditWidth is null
             || EditWidth < 100
             || EditWidth > 20000
+            || EditDepth is null
             || EditDepth < 100
             || EditDepth > 20000
+            || EditRotation is null
         )
         {
             Status = "Укажите название и размеры от 100 до 20 000 мм.";
             return;
         }
-        if (EditCornerRadius < 0 || EditCornerRadius > Math.Min(EditWidth, EditDepth) / 2)
+        var width = EditWidth.Value;
+        var depth = EditDepth.Value;
+        var rotation = EditRotation.Value;
+        if (
+            EditCornerRadius is null
+            || EditCornerRadius < 0
+            || EditCornerRadius > Math.Min(width, depth) / 2
+        )
         {
             Status = "Радиус мебели не должен превышать половину меньшего размера.";
             return;
         }
+        var cornerRadius = EditCornerRadius.Value;
         Change(() =>
         {
             f.Name = EditName.Trim();
-            f.Width = (float)EditWidth;
-            f.Depth = (float)EditDepth;
-            f.RotationDegrees = (float)((EditRotation % 360 + 360) % 360);
-            f.CornerRadius = (float)EditCornerRadius;
+            f.Width = (float)width;
+            f.Depth = (float)depth;
+            f.RotationDegrees = (float)((rotation % 360 + 360) % 360);
+            f.CornerRadius = (float)cornerRadius;
             if (EditColor is not null)
                 f.ColorHex = EditColor.Hex;
         });
@@ -821,11 +838,16 @@ public partial class MainViewModel : ObservableObject
     {
         if (SelectionId is not { } id)
             return;
+        if (CornerRadius is null)
+        {
+            Status = "Укажите радиус скругления от 50 до 10 000 мм.";
+            return;
+        }
         var edit = CornerRounding.Prepare(
             Document,
             id,
             RoundAtEnd,
-            (float)CornerRadius,
+            (float)CornerRadius.Value,
             out var message
         );
         if (edit is null)
@@ -873,7 +895,12 @@ public partial class MainViewModel : ObservableObject
         if (o is null || EditOpeningModel is null)
             return;
         var w = Document.Walls.First(x => x.Id == o.WallId);
-        var width = (float)EditOpeningWidth;
+        if (EditOpeningWidth is null)
+        {
+            Status = "Укажите ширину проёма от 400 до 6000 мм.";
+            return;
+        }
+        var width = (float)EditOpeningWidth.Value;
         var m = EditOpeningModel;
         if (width < 400 || width > w.Length || m.Height + m.Sill > w.Height)
         {
@@ -915,8 +942,10 @@ public partial class MainViewModel : ObservableObject
         if (Document.Walls.Find(w => w.Id == SelectionId) is not { } w)
             return;
         if (
-            EditWallLength < 100
+            EditWallLength is null
+            || EditWallLength < 100
             || EditWallLength > 100000
+            || EditWallThickness is null
             || EditWallThickness < 50
             || EditWallThickness > 1000
         )
@@ -924,17 +953,15 @@ public partial class MainViewModel : ObservableObject
             Status = "Длина стены: 100–100 000 мм. Толщина: 50–1 000 мм.";
             return;
         }
-        if (
-            Document.Openings.Any(o =>
-                o.WallId == w.Id && o.Offset + o.Width > (float)EditWallLength
-            )
-        )
+        var wallLength = EditWallLength.Value;
+        var wallThickness = EditWallThickness.Value;
+        if (Document.Openings.Any(o => o.WallId == w.Id && o.Offset + o.Width > (float)wallLength))
         {
             Status = "Нельзя укоротить стену за границу существующего проёма.";
             return;
         }
         // Keep joined endpoints together when adjusting the wall length.
-        var end = w.Start + w.Direction * (float)EditWallLength;
+        var end = w.Start + w.Direction * (float)wallLength;
         if (
             Document.Walls.Any(other =>
                 other.Id != w.Id
@@ -958,7 +985,7 @@ public partial class MainViewModel : ObservableObject
                     ? w with
                     {
                         End = end,
-                        Thickness = (float)EditWallThickness,
+                        Thickness = (float)wallThickness,
                     }
                     : other with
                     {

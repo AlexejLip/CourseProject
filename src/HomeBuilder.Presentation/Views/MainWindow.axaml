@@ -81,7 +81,7 @@
         <CheckBox Content="Углы 45° / 90°" IsChecked="{Binding AngleSnap}"/>
         <CheckBox Content="Показывать сетку" IsChecked="{Binding ShowGrid}"/>
         <CheckBox Content="Размеры и площади" IsChecked="{Binding ShowDimensions}"/>
-        <TextBlock Text="Толщина новой стены, мм" FontSize="12" Foreground="#607A72"/><NumericUpDown Value="{Binding WallThickness}" Minimum="50" Maximum="1000" Increment="10"/>
+        <TextBlock Text="Толщина новой стены, мм" FontSize="12" Foreground="#607A72"/><NumericUpDown FormatString="0" Value="{Binding WallThickness}" Minimum="50" Maximum="1000" Increment="10"/>
         <Separator/><TextBlock Text="ДВЕРИ И ОКНА" Classes="section"/>
         <TextBlock Text="Новая дверь" FontSize="12" Foreground="#607A72"/><ComboBox ItemsSource="{Binding Editor.DoorModels}" SelectedItem="{Binding Editor.SelectedDoorModel}" HorizontalAlignment="Stretch"/>
         <Button Content="Разместить дверь" Command="{Binding UseDoorToolCommand}" Classes="light"/>
@@ -124,17 +124,17 @@
             <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
               <StackPanel>
                 <TextBlock Text="Ширина, мм" Foreground="#607A72" FontSize="12" />
-                <NumericUpDown Value="{Binding EditWidth}" Minimum="100" Maximum="20000" Increment="50" />
+                <NumericUpDown FormatString="0" Value="{Binding EditWidth}" Minimum="100" Maximum="20000" Increment="50" />
               </StackPanel>
               <StackPanel Grid.Column="1">
                 <TextBlock Text="Глубина, мм" Foreground="#607A72" FontSize="12" />
-                <NumericUpDown Value="{Binding EditDepth}" Minimum="100" Maximum="20000" Increment="50" />
+                <NumericUpDown FormatString="0" Value="{Binding EditDepth}" Minimum="100" Maximum="20000" Increment="50" />
               </StackPanel>
             </Grid>
             <TextBlock Text="Цвет / обивка" FontSize="12" Foreground="#607A72" />
             <ComboBox ItemsSource="{Binding Editor.FurnitureColors}" SelectedItem="{Binding EditColor}" />
-            <TextBlock Text="Радиус углов, мм" FontSize="12" Foreground="#607A72"/><NumericUpDown Value="{Binding EditCornerRadius}" Minimum="0" Maximum="10000" Increment="25"/><TextBlock Text="Поворот, °" Foreground="#607A72" FontSize="12" />
-            <NumericUpDown Value="{Binding EditRotation}" Minimum="-360" Maximum="360" Increment="15" />
+            <TextBlock Text="Радиус углов, мм" FontSize="12" Foreground="#607A72"/><NumericUpDown FormatString="0" Value="{Binding EditCornerRadius}" Minimum="0" Maximum="10000" Increment="25"/><TextBlock Text="Поворот, °" Foreground="#607A72" FontSize="12" />
+            <NumericUpDown FormatString="0" Value="{Binding EditRotation}" Minimum="-360" Maximum="360" Increment="15" />
             <Grid ColumnDefinitions="*,*" ColumnSpacing="7">
               <Button Content="Применить" Command="{Binding ApplyPropertiesCommand}" Classes="accent" />
               <Button Grid.Column="1" Content="Дублировать" Command="{Binding DuplicateSelectionCommand}" Classes="light" />
@@ -148,16 +148,16 @@
             <TextBlock Text="Тип проёма" FontSize="12" Foreground="#607A72" />
             <ComboBox ItemsSource="{Binding EditOpeningModels}" SelectedItem="{Binding EditOpeningModel}" />
             <TextBlock Text="Ширина проёма, мм" FontSize="12" Foreground="#607A72" />
-            <NumericUpDown Value="{Binding EditOpeningWidth}" Minimum="400" Maximum="6000" Increment="100" />
+            <NumericUpDown FormatString="0" Value="{Binding EditOpeningWidth}" Minimum="400" Maximum="6000" Increment="100" />
             <CheckBox Content="Открывание внутрь" IsChecked="{Binding EditOpensInward}" IsVisible="{Binding IsDoorSelected}" />
             <Button Content="Применить проём" Command="{Binding ApplyOpeningPropertiesCommand}" Classes="accent" />
           </StackPanel>
           <StackPanel IsVisible="{Binding IsWallSelected}" Spacing="9">
             <TextBlock Text="Длина стены, мм" FontSize="12" />
-            <NumericUpDown Value="{Binding EditWallLength}" Minimum="100" Maximum="100000" Increment="100" />
+            <NumericUpDown FormatString="0" Value="{Binding EditWallLength}" Minimum="100" Maximum="100000" Increment="100" />
             <TextBlock Text="Толщина, мм" FontSize="12" />
-            <NumericUpDown Value="{Binding EditWallThickness}" Minimum="50" Maximum="1000" Increment="10" />
-            <Button Content="Применить размеры" Command="{Binding ApplyWallPropertiesCommand}" Classes="accent"/><Separator/><TextBlock Text="СКРУГЛИТЬ УГОЛ" Classes="section"/><TextBlock Text="Начало и конец стены показаны на плане как A и B." TextWrapping="Wrap" FontSize="11" Foreground="#728C83"/><CheckBox Content="Вершина B · конец стены" IsChecked="{Binding RoundAtEnd}"/><TextBlock Text="Радиус, мм" FontSize="12"/><NumericUpDown Value="{Binding CornerRadius}" Minimum="50" Maximum="10000" Increment="50"/><Button Content="Скруглить угол" Command="{Binding RoundCornerCommand}" Classes="accent"/>
+            <NumericUpDown FormatString="0" Value="{Binding EditWallThickness}" Minimum="50" Maximum="1000" Increment="10" />
+            <Button Content="Применить размеры" Command="{Binding ApplyWallPropertiesCommand}" Classes="accent"/><Separator/><TextBlock Text="СКРУГЛИТЬ УГОЛ" Classes="section"/><TextBlock Text="Начало и конец стены показаны на плане как A и B." TextWrapping="Wrap" FontSize="11" Foreground="#728C83"/><CheckBox Content="Вершина B · конец стены" IsChecked="{Binding RoundAtEnd}"/><TextBlock Text="Радиус, мм" FontSize="12"/><NumericUpDown FormatString="0" Value="{Binding CornerRadius}" Minimum="50" Maximum="10000" Increment="50"/><Button Content="Скруглить угол" Command="{Binding RoundCornerCommand}" Classes="accent"/>
           </StackPanel>
           <Button Content="Удалить выбранный объект" Command="{Binding DeleteSelectionCommand}" IsVisible="{Binding HasSelection}" Classes="danger" />
           <Border Background="#F6F8F7" CornerRadius="9" Padding="12" Margin="0,12,0,0">

@@ -96,6 +96,7 @@ public partial class MainWindow : Window
         var name = new TextBox { Text = Vm.Document.ActiveLevel.Name, MaxLength = 80 };
         var height = new NumericUpDown
         {
+            FormatString = "0",
             Value = (decimal)Vm.Document.ActiveLevel.StoreyHeight,
             Minimum = 2200,
             Maximum = 10000,
